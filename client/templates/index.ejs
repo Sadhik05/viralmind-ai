@@ -1,0 +1,176 @@
+<div class="row align-items-center py-5" style="min-height: 85vh;">
+    <!-- Headline Section -->
+    <div class="col-lg-5 mb-5 mb-lg-0 animate__animated animate__fadeInLeft">
+        <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill text-uppercase font-monospace mb-4">
+            <i class="fa-solid fa-bolt me-1 text-warning"></i> Social Media Growth Copilot
+        </span>
+        <h1 class="display-3 fw-bold text-white mb-4" style="line-height: 1.1; font-family: 'Outfit', sans-serif;">
+            Predict & Craft <br>
+            <span class="text-gradient">Viral Content</span> <br>
+            With AI.
+        </h1>
+        <p class="text-muted fs-5 mb-5 lh-lg" style="max-width: 500px;">
+            ViralMind AI utilizes advanced local algorithms and model insights to generate copy, optimize hashtags, and create striking vertical visuals to skyrocket your reach.
+        </p>
+        
+        <div class="d-flex gap-3 align-items-center">
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a href="/dashboard" class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-bold fs-5 shadow-lg"><i class="fa-solid fa-gauge me-2"></i>Go to Dashboard</a>
+            <% } else { %>
+                <a href="/auth/register" class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-bold fs-5 shadow-lg">Get Started Free</a>
+                <a href="/auth/login" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-bold fs-5">Log In</a>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Hero Mockup Dashboard Graphic Section -->
+    <div class="col-lg-7 animate__animated animate__fadeInRight">
+        <div class="position-relative p-4">
+            <!-- Decorative Glow Elements -->
+            <div class="position-absolute bg-primary rounded-circle filter-blur" style="width: 250px; height: 250px; top: -50px; right: -50px; opacity: 0.15; filter: blur(60px); z-index: -1;"></div>
+            <div class="position-absolute bg-secondary rounded-circle filter-blur" style="width: 200px; height: 200px; bottom: -50px; left: -50px; opacity: 0.15; filter: blur(50px); z-index: -1;"></div>
+            
+            <!-- Main Mockup Frame -->
+            <div class="p-4 border shadow-2xl animate__animated animate__fadeInUp" style="background: #ffffff; border-color: rgba(0, 0, 0, 0.08) !important; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);">
+                <!-- Mockup Header -->
+                <div class="d-flex align-items-center justify-content-between mb-4 border-bottom border-secondary border-opacity-10 pb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="rounded-circle bg-danger d-inline-block" style="width: 10px; height: 10px;"></span>
+                        <span class="rounded-circle bg-warning d-inline-block" style="width: 10px; height: 10px;"></span>
+                        <span class="rounded-circle bg-success d-inline-block" style="width: 10px; height: 10px;"></span>
+                        <span class="text-secondary small ms-2 font-monospace fw-semibold">viralmind_dashboard_v1.0.js</span>
+                    </div>
+                    <div class="bg-light px-3 py-1 rounded-pill border border-secondary border-opacity-10">
+                        <span class="text-success small fw-bold"><i class="fa-solid fa-circle me-1 animate-pulse" style="font-size: 8px;"></i> Live Forecast Engine</span>
+                    </div>
+                </div>
+                
+                <!-- Mockup Content Grid -->
+                <div class="row g-3">
+                    <!-- Widget 1: Score dial -->
+                    <div class="col-md-6">
+                        <div class="p-3 h-100 rounded-4 border" style="background: #f8fafc; border-color: rgba(99, 102, 241, 0.18) !important;">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="small text-secondary fw-bold">VIRALITY SCORE</span>
+                                <span class="badge bg-success bg-opacity-25 text-success">HIGH POTENTIAL</span>
+                            </div>
+                            <div class="text-center py-2">
+                                <div class="position-relative d-inline-block">
+                                    <!-- Mock circular progress -->
+                                    <svg width="120" height="120" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="8"></circle>
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="url(#mockScoreGrad)" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="40" stroke-linecap="round"></circle>
+                                        <!-- Gradient definition in SVG -->
+                                        <defs>
+                                            <linearGradient id="mockScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="var(--primary)" />
+                                                <stop offset="100%" stop-color="var(--secondary)" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <h3 class="fw-bold mb-0 text-dark" style="font-family: 'Outfit';">92%</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-around mt-3 small text-secondary">
+                                <span class="text-center"><i class="fa-solid fa-share text-primary me-1"></i> Reach<br><strong class="text-dark">+84%</strong></span>
+                                <span class="text-center"><i class="fa-solid fa-heart text-secondary me-1"></i> Likes<br><strong class="text-dark">12.5k</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Widget 2: Marketing Coach Advice -->
+                    <div class="col-md-6">
+                        <div class="p-3 h-100 rounded-4 border" style="background: #f8fafc; border-color: rgba(236, 72, 153, 0.18) !important;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small text-secondary fw-bold">MARKETING COACH AI</span>
+                                <i class="fa-solid fa-robot text-secondary"></i>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-3 mb-2 border border-secondary border-opacity-10" style="font-size: 0.85rem;">
+                                <p class="mb-0 text-secondary"><i class="fa-solid fa-quote-left me-1 small text-primary"></i>Try adding a question at the start of the caption. This boosts comments by 24%!</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <div class="bg-primary rounded-pill" style="width: 8px; height: 8px; animation: pulse 2s infinite;"></div>
+                                <span class="text-muted small">Generating live tips...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Widget 3: Visual Draft Preview -->
+                    <div class="col-12">
+                        <div class="p-3 rounded-4 border" style="background: #f8fafc; border-color: rgba(20, 184, 166, 0.18) !important;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small text-secondary fw-bold"><i class="fa-solid fa-palette text-info me-2"></i>CREATIVE ASSET DRAFT</span>
+                                <span class="text-muted small">Cyberpunk Neon Style</span>
+                            </div>
+                            <!-- Mock generated artwork inside card -->
+                            <div class="p-4 rounded-3 d-flex align-items-center justify-content-center text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, #0b001a, #240046); min-height: 120px; border: 1px solid rgba(0,0,0,0.08);">
+                                <div class="position-absolute opacity-10" style="top:0; left:0; width:100%; height:100%; background: linear-gradient(0deg, transparent 24%, rgba(0, 240, 255, .2) 25%, rgba(0, 240, 255, .2) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .2) 75%, rgba(0, 240, 255, .2) 76%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(0, 240, 255, .2) 25%, rgba(0, 240, 255, .2) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .2) 75%, rgba(0, 240, 255, .2) 76%, transparent 77%); background-size: 20px 20px;"></div>
+                                <div class="z-index-1">
+                                    <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-25 px-2 py-1 rounded-pill text-uppercase font-monospace mb-2" style="font-size: 0.65rem;">TECHNOLOGY</span>
+                                    <h5 class="fw-bold text-white mb-0" style="font-family: 'Outfit'; letter-spacing: -0.5px;">CRAFT VIRAL POSTS WITH AI</h5>
+                                    <span class="text-white-50 small" style="font-size: 0.65rem; opacity: 0.8;">VIRALMIND AI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row py-5 mt-5">
+    <div class="col-12 text-center mb-5">
+        <h2 class="fw-bold text-white mb-2" style="font-family: 'Outfit';">Powerful Suite of Growth Tools</h2>
+        <p class="text-muted mx-auto" style="max-width: 600px;">ViralMind AI provides an all-in-one assistant workflow, taking your posts from spark to target audience.</p>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Feature 1: Virality Predictor -->
+        <div class="col-md-4 col-lg-4">
+            <div class="glass-card p-4 h-100 text-center text-md-start">
+                <div class="bg-primary bg-opacity-25 p-3 rounded-4 d-inline-flex mb-4">
+                    <i class="fa-solid fa-chart-line text-primary fs-3"></i>
+                </div>
+                <h5 class="fw-bold text-white mb-2">Virality Predictor</h5>
+                <p class="text-muted small mb-0">Estimate reach, expected likes, and engagement metrics before you post using local simulator algorithms.</p>
+            </div>
+        </div>
+        <!-- Feature 2: AI Generators -->
+        <div class="col-md-4 col-lg-4">
+            <div class="glass-card p-4 h-100 text-center text-md-start">
+                <div class="bg-secondary bg-opacity-25 p-3 rounded-4 d-inline-flex mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-secondary fs-3"></i>
+                </div>
+                <h5 class="fw-bold text-white mb-2">AI Generator Tools</h5>
+                <p class="text-muted small mb-0">Create engaging industry-focused marketing captions and hashtags generated instantly using local fallbacks.</p>
+            </div>
+        </div>
+        <!-- Feature 3: Visual Creation -->
+        <div class="col-md-4 col-lg-4">
+            <div class="glass-card p-4 h-100 text-center text-md-start">
+                <div class="bg-info bg-opacity-25 p-3 rounded-4 d-inline-flex mb-4">
+                    <i class="fa-solid fa-image text-info fs-3"></i>
+                </div>
+                <h5 class="fw-bold text-white mb-2">Visual Content Gen</h5>
+                <p class="text-muted small mb-0">Synthesize premium graphic assets, posters, or template visual headers matching your selected art styles.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tech Stack -->
+<div class="row py-5 mt-5 border-top border-secondary border-opacity-15 justify-content-center">
+    <div class="col-md-8 text-center">
+        <h5 class="text-white-50 text-uppercase letter-spacing-2 mb-4 font-monospace" style="font-size: 0.8rem; letter-spacing: 2px;">Modern Technical Architecture</h5>
+        <div class="d-flex flex-wrap justify-content-center gap-3 text-muted small fs-6">
+            <span class="bg-dark bg-opacity-50 px-3.5 py-2 rounded-pill border border-secondary border-opacity-10"><i class="fa-brands fa-node-js text-success me-2"></i>Node.js & Express</span>
+            <span class="bg-dark bg-opacity-50 px-3.5 py-2 rounded-pill border border-secondary border-opacity-10"><i class="fa-solid fa-database text-warning me-2"></i>Local JSON DB Storage</span>
+            <span class="bg-dark bg-opacity-50 px-3.5 py-2 rounded-pill border border-secondary border-opacity-10"><i class="fa-solid fa-brain text-primary me-2"></i>Hugging Face APIs</span>
+            <span class="bg-dark bg-opacity-50 px-3.5 py-2 rounded-pill border border-secondary border-opacity-10"><i class="fa-solid fa-palette text-danger me-2"></i>Glassmorphism CSS</span>
+        </div>
+    </div>
+</div>

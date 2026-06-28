@@ -1,0 +1,355 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1"><span class="text-gradient">RAG-Powered</span> Virality Predictor</h2>
+        <p class="text-muted">Retrieve trend intelligence from your custom PDF reports, calculate virality forecasts, and get optimization advice.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Selection Form -->
+    <div class="col-lg-5">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-4 text-white"><i class="fa-solid fa-bolt text-warning me-2"></i>Select Assets to Analyze</h5>
+            
+            <form id="predictionForm">
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Select Saved Caption</label>
+                    <select class="form-select" id="predictCaption" required>
+                        <option value="">-- Choose Caption --</option>
+                        <% captions.forEach(item => { %>
+                            <option value="<%= item._id %>"><%= item.title %> (<%= item.content.substring(0,35) %>...)</option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Select Saved Hashtags</label>
+                    <select class="form-select" id="predictHashtags" required>
+                        <option value="">-- Choose Hashtags --</option>
+                        <% hashtags.forEach(item => { %>
+                            <option value="<%= item._id %>"><%= item.title %> (<%= item.content.substring(0,35) %>...)</option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted small">Select Saved Image</label>
+                    <select class="form-select" id="predictImage">
+                        <option value="">-- Choose Image (Optional) --</option>
+                        <% images.forEach(item => { %>
+                            <option value="<%= item._id %>"><%= item.title %> (<%= item.metadata.style %>)</option>
+                        <% }) %>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 py-3 rounded-pill fw-bold">Analyze Campaign</button>
+            </form>
+        </div>
+
+        <!-- Trend Database Panel -->
+        <div class="glass-card p-4 mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="text-white mb-0 fw-bold"><i class="fa-solid fa-database text-info me-2"></i>Trend Intelligence</h6>
+                <button class="btn btn-sm btn-outline-info rounded-pill px-3 py-1 text-xs" onclick="toggleTrendUpload()"><i class="fa-solid fa-pen-to-square me-1"></i>Update RAG</button>
+            </div>
+            <div class="small text-muted mb-2">
+                Predictor is fetching from RAG indexes containing:
+                <span class="text-white fw-bold" id="trendCount"><%= trendsData.trends.length %> trends</span>,
+                <span class="text-white fw-bold" id="hashtagCount"><%= trendsData.viralHashtags.length %> hashtags</span>.
+            </div>
+            
+            <div id="trendUploadPanel" class="d-none mt-3">
+                <hr class="border-secondary border-opacity-25 my-3">
+                <label class="form-label text-muted small fw-bold">Paste Hashtags Reach List (e.g. #tag: reach)</label>
+                <textarea class="form-control mb-3 text-white font-monospace" id="trendJsonInput" rows="6" style="font-size: 0.8rem;"><%= trendsData.viralHashtags.map(item => `${typeof item === 'string' ? item : item.tag}: ${typeof item === 'object' ? item.reach.toLocaleString() : '10,000'}`).join('\n') %></textarea>
+                <button class="btn btn-info btn-sm rounded-pill w-100 py-2 fw-bold text-dark" onclick="uploadTrends()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Save Intel Database</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Predictor Results -->
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100 d-flex flex-column align-items-center justify-content-center" id="results-container">
+            <div id="emptyState" class="text-center py-5 opacity-50">
+                <i class="fa-solid fa-chart-line fs-1 mb-3 text-warning"></i>
+                <h5 class="text-white">Analyze Content Virality</h5>
+                <p class="small">Choose your saved copy, tags, and images on the left to run our prediction engine.</p>
+            </div>
+
+            <div id="predictionResults" class="d-none w-100">
+                <h5 class="fw-bold mb-4 text-white text-start"><i class="fa-solid fa-square-poll-vertical text-primary me-2"></i>Performance Forecast</h5>
+                
+                <div class="text-center mb-4">
+                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 1px;">Expected Virality Score</h6>
+                    <div id="viralityPie" style="height: 220px; width: 100%;"></div>
+                </div>
+                
+                <div class="row g-3 text-center mt-1">
+                    <div class="col-sm-6 col-md-3">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-4 border border-secondary border-opacity-25 h-100 d-flex flex-column justify-content-center">
+                            <div class="text-muted small mb-1" style="font-size: 0.72rem;">Expected Reach</div>
+                            <h4 class="text-white mb-0 fw-bold" id="predictReach" style="font-size: 1.1rem;">--</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-4 border border-secondary border-opacity-25 h-100 d-flex flex-column justify-content-center">
+                            <div class="text-muted small mb-1" style="font-size: 0.72rem;">Engagement Rate</div>
+                            <h4 class="text-success mb-0 fw-bold" id="predictEng" style="font-size: 1.1rem;">--</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-4 border border-secondary border-opacity-25 h-100 d-flex flex-column justify-content-center">
+                            <div class="text-muted small mb-1" style="font-size: 0.72rem;">Target Audience</div>
+                            <h4 class="text-info mb-0 fw-bold" id="predictAudience" style="font-size: 0.85rem; line-height: 1.2;">--</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-4 border border-secondary border-opacity-25 h-100 d-flex flex-column justify-content-center">
+                            <div class="text-muted small mb-1" style="font-size: 0.72rem;">Optimal Time</div>
+                            <h4 class="text-warning mb-0 fw-bold" id="predictTime" style="font-size: 0.82rem; line-height: 1.2;">--</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RAG matched insights -->
+                <div id="ragMatchedTrends" class="mt-4">
+                    <!-- Dynamic matches filled by JS -->
+                </div>
+
+                <!-- Structural Audits Grid -->
+                <div id="predictionAudits" class="mt-4">
+                    <!-- Dynamic audits filled by JS -->
+                </div>
+
+                <!-- Contribution Breakdown Chart -->
+                <div id="breakdownChartContainer" class="mt-4 text-start d-none">
+                    <h6 class="text-white mb-2 fw-bold small">Score Contribution Breakdown</h6>
+                    <div id="breakdownChart" style="height: 180px; width: 100%;"></div>
+                </div>
+
+                <!-- RAG matched suggestions -->
+                <div id="ragRecommendations" class="mt-2">
+                    <!-- Dynamic recommendations filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load Plotly for gauges and charts -->
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<script>
+    function toggleTrendUpload() {
+        const panel = document.getElementById('trendUploadPanel');
+        if (panel.classList.contains('d-none')) {
+            panel.classList.remove('d-none');
+        } else {
+            panel.classList.add('d-none');
+        }
+    }
+
+    async function uploadTrends() {
+        const value = document.getElementById('trendJsonInput').value;
+        if (!value.trim()) {
+            alert('Hashtags list cannot be empty.');
+            return;
+        }
+
+        showLoader('Uploading Trend Database...', 'Integrating trend vectors for search retrieval.');
+        
+        try {
+            const res = await fetch('/predict/upload-trends', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ trendsJson: value })
+            });
+            const data = await res.json();
+            hideLoader();
+
+            if (data.success) {
+                alert(data.message);
+                // Count lines containing hashtags in the text area
+                const linesCount = value.split('\n').filter(l => l.includes('#')).length;
+                document.getElementById('hashtagCount').innerText = linesCount + ' hashtags';
+                toggleTrendUpload();
+            } else {
+                alert('Failed to save trends: ' + data.error);
+            }
+        } catch (err) {
+            hideLoader();
+            alert('Error updating trends: ' + err.message);
+        }
+    }
+
+    // Virality Prediction Action
+    document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const captionId = document.getElementById('predictCaption').value;
+        const hashtagId = document.getElementById('predictHashtags').value;
+        const imageSelect = document.getElementById('predictImage');
+        const imageId = imageSelect ? imageSelect.value : '';
+        
+        showLoader('Simulating Engagement...', 'Matching content against retrieval-augmented trend intelligence.');
+        
+        try {
+            const res = await fetch('/predict/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ captionId, hashtagId, imageId })
+            });
+            const data = await res.json();
+            hideLoader();
+            
+            if (!data.success) {
+                alert('Analysis failed: ' + data.error);
+                return;
+            }
+            
+            // Render Forecast Metrics
+            document.getElementById('predictReach').innerText = data.reach.toLocaleString();
+            document.getElementById('predictEng').innerText = data.engagementRate + '%';
+            document.getElementById('predictAudience').innerText = data.targetAudience || 'General';
+            document.getElementById('predictTime').innerText = data.optimalTime || '--';
+            
+            // Render Matched RAG Trends
+            const matchedContainer = document.getElementById('ragMatchedTrends');
+            matchedContainer.innerHTML = '';
+            if (data.matchedTrends.length > 0 || data.matchedHooks.length > 0 || data.matchedHashtags.length > 0) {
+                let html = '<h6 class="text-white mb-2 fw-bold small text-start">Matched Trend Insights (RAG)</h6>';
+                data.matchedTrends.forEach(t => {
+                    html += `
+                        <div class="d-flex align-items-start mb-2 small text-start bg-success bg-opacity-10 p-2 rounded border border-success border-opacity-25">
+                            <span class="badge bg-success me-2">+${t.boost}%</span>
+                            <div>
+                                <strong class="text-success text-capitalize">${t.keyword}</strong>: ${t.reason}
+                            </div>
+                        </div>
+                    `;
+                });
+                if (data.matchedHooks.length > 0) {
+                    html += `
+                        <div class="small text-start mb-2">
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> Hook matches: <span class="text-white">${data.matchedHooks.join(', ')}</span>
+                        </div>
+                    `;
+                }
+                if (data.matchedHashtags.length > 0) {
+                    html += `
+                        <div class="small text-start mb-2">
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> Hashtag matches: <span class="text-white">${data.matchedHashtags.join(', ')}</span>
+                        </div>
+                    `;
+                }
+                matchedContainer.innerHTML = html;
+            } else {
+                matchedContainer.innerHTML = '<div class="small text-muted py-2 text-start">No trending hooks or keywords matched. Integrate suggestions below to boost reach.</div>';
+            }
+            
+            // Render Audits
+            const auditContainer = document.getElementById('predictionAudits');
+            auditContainer.innerHTML = '';
+            if (data.audits && data.audits.length > 0) {
+                let html = '<h6 class="text-white mb-2 fw-bold small text-start">Content Structural Audit</h6><div class="row g-2">';
+                data.audits.forEach(a => {
+                    let icon = 'fa-circle-check text-success';
+                    let borderClass = 'border-success border-opacity-25 text-success bg-success';
+                    if (a.type === 'warning') {
+                        icon = 'fa-triangle-exclamation text-warning';
+                        borderClass = 'border-warning border-opacity-25 text-warning bg-warning';
+                    } else if (a.type === 'info') {
+                        icon = 'fa-circle-info text-info';
+                        borderClass = 'border-info border-opacity-25 text-info bg-info';
+                    }
+                    html += `
+                        <div class="col-12">
+                            <div class="p-3 rounded-4 border ${borderClass} bg-opacity-10 d-flex align-items-start" style="font-size: 0.85rem;">
+                                <i class="fa-solid ${icon} fs-5 me-2 mt-1"></i>
+                                <div>
+                                    <strong class="d-block text-white">${a.title}</strong>
+                                    <span class="text-muted" style="font-size: 0.8rem;">${a.description}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                auditContainer.innerHTML = html;
+            }
+
+            // Render Breakdown Chart
+            const chartWrapper = document.getElementById('breakdownChartContainer');
+            chartWrapper.classList.remove('d-none');
+            const breakdownData = [{
+                type: 'bar',
+                x: [data.breakdown.base, data.breakdown.keywordsBoost, data.breakdown.hooksBoost, data.breakdown.tagsBoost, data.breakdown.visualBoost],
+                y: ['Base Score  ', 'RAG Keywords  ', 'Hook Match  ', 'Tags Match  ', 'Visual Match  '],
+                orientation: 'h',
+                marker: {
+                    color: ['#cbd5e1', '#6366f1', '#a855f7', '#ec4899', '#10b981']
+                }
+            }];
+            const breakdownLayout = {
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                margin: {t: 10, b: 30, l: 110, r: 20},
+                xaxis: { gridcolor: 'rgba(0,0,0,0.06)', tickfont: {color: '#64748b'} },
+                yaxis: { tickfont: {color: '#1e293b', size: 11, family: 'Outfit, sans-serif'} }
+            };
+            Plotly.newPlot('breakdownChart', breakdownData, breakdownLayout, {displayModeBar: false});
+            
+            // Render Recommendations
+            const recContainer = document.getElementById('ragRecommendations');
+            recContainer.innerHTML = '';
+            if (data.recommendations && data.recommendations.length > 0) {
+                let html = '<h6 class="text-white mb-2 fw-bold small text-start mt-3">RAG Content Optimization Suggestions</h6>';
+                data.recommendations.forEach(r => {
+                    html += `
+                        <div class="d-flex align-items-center justify-content-between small text-start mb-2 bg-dark bg-opacity-20 p-2 rounded border border-secondary border-opacity-25">
+                            <div style="flex-grow: 1; padding-right: 10px;">
+                                <div class="text-white fw-bold">${r.text}</div>
+                                <div class="text-muted" style="font-size: 0.8rem;">${r.tip}</div>
+                            </div>
+                            <span class="badge bg-info text-dark">+${r.potentialBoost}% Boost</span>
+                        </div>
+                    `;
+                });
+                recContainer.innerHTML = html;
+            }
+            
+            // Show Results
+            document.getElementById('emptyState').classList.add('d-none');
+            document.getElementById('predictionResults').classList.remove('d-none');
+            
+            // Render Plotly pie/gauge
+            const finalScore = data.score;
+            const plotData = [{
+                values: [finalScore, 100 - finalScore],
+                labels: ['Virality Score', 'Gap'],
+                domain: {column: 0},
+                name: 'Virality',
+                hoverinfo: 'label+percent',
+                hole: .7,
+                type: 'pie',
+                marker: {
+                    colors: ['#6366f1', '#f1f5f9']
+                },
+                textinfo: 'none'
+            }];
+            const layout = {
+                showlegend: false,
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                margin: {t: 0, b: 0, l: 0, r: 0},
+                annotations: [{
+                    font: { size: 36, color: '#1e293b', family: 'Outfit, sans-serif' },
+                    showarrow: false,
+                    text: finalScore + '%',
+                    x: 0.5, y: 0.5
+                }]
+            };
+            Plotly.newPlot('viralityPie', plotData, layout, {displayModeBar: false});
+            
+        } catch (e) {
+            hideLoader();
+            alert('Error running simulation: ' + e.message);
+        }
+    });
+</script>

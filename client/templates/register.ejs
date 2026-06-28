@@ -1,0 +1,37 @@
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="text-center mb-4">
+            <i class="fa-solid fa-brain fs-1 text-primary mb-3"></i>
+            <h2 class="fw-bold"><span class="text-gradient">ViralMind AI</span></h2>
+            <p class="text-muted">Create your account to start generating viral campaigns.</p>
+        </div>
+        
+        <div class="glass-card p-5">
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger rounded-3 mb-4" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i><%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/register" method="POST">
+                <div class="mb-3 form-floating">
+                    <input type="text" class="form-control bg-light border" id="name" name="name" placeholder="Full Name" required>
+                    <label for="name">Full Name</label>
+                </div>
+                <div class="mb-3 form-floating">
+                    <input type="email" class="form-control bg-light border" id="email" name="email" placeholder="name@example.com" required>
+                    <label for="email">Email address</label>
+                </div>
+                <div class="mb-4 form-floating">
+                    <input type="password" class="form-control bg-light border" id="password" name="password" placeholder="Password" required>
+                    <label for="password">Password</label>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 py-3 rounded-pill fw-bold">Sign Up</button>
+            </form>
+            
+            <div class="mt-4 text-center">
+                <p class="text-muted small mb-0">Already have an account? <a href="/auth/login" class="text-primary text-decoration-none fw-bold">Log in</a></p>
+            </div>
+        </div>
+    </div>
+</div>

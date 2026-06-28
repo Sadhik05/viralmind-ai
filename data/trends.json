@@ -1,0 +1,85 @@
+{
+  "trends": [
+    {
+      "keyword": "micro-dramas",
+      "boost": 18.5,
+      "reason": "Short-form social-first series are rapidly reshaping digital entertainment with high audience engagement."
+    },
+    {
+      "keyword": "ai agents",
+      "boost": 16.2,
+      "reason": "Autonomous assistants executing full social media workflows are replacing manual content management."
+    },
+    {
+      "keyword": "social search",
+      "boost": 14,
+      "reason": "Audiences are increasingly bypassing traditional search engines to use social platforms for discovery."
+    },
+    {
+      "keyword": "frictionless checkout",
+      "boost": 11.5,
+      "reason": "Seamless in-app shopping is driving massive conversions by merging entertainment with convenience."
+    }
+  ],
+  "viralHashtags": [
+    {
+      "tag": "#aisocialmediatool",
+      "reach": 164876
+    },
+    {
+      "tag": "#tech",
+      "reach": 219225
+    },
+    {
+      "tag": "#innovation",
+      "reach": 135896
+    },
+    {
+      "tag": "#ai",
+      "reach": 46747
+    },
+    {
+      "tag": "#coding",
+      "reach": 249235
+    },
+    {
+      "tag": "#developer",
+      "reach": 40903
+    },
+    {
+      "tag": "#future",
+      "reach": 262346
+    },
+    {
+      "tag": "#software",
+      "reach": 253450
+    },
+    {
+      "tag": "#gadgets",
+      "reach": 297204
+    },
+    {
+      "tag": "#programming",
+      "reach": 298678
+    },
+    {
+      "tag": "#webdev",
+      "reach": 163924
+    },
+    {
+      "tag": "#datascience",
+      "reach": 10313
+    },
+    {
+      "tag": "#cybersecurity",
+      "reach": 123238
+    }
+  ],
+  "hooks": [
+    "stop doing this",
+    "the secret to",
+    "why you need to",
+    "here's exactly how",
+    "the truth about"
+  ]
+}

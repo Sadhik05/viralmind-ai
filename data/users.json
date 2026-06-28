@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Test User Local",
+    "email": "testlocal@example.com",
+    "password": "$2b$10$6HEAh3KYBR4P73HXb6KRPuApIYhdlxknZiILp/Vm6s6tN2OyxStke",
+    "_id": "6b9d7a7693fac97bea047b56",
+    "createdAt": "2026-06-25T04:48:49.794Z"
+  },
+  {
+    "name": "Test Agent",
+    "email": "testagent@example.com",
+    "password": "$2b$10$yR5Mw3pL9alm4SEv2GXA4eQB5qgCXxWy.JoO9MJd.UDfZ9H9E0XSK",
+    "_id": "07b75991db6bda5f62701f51",
+    "createdAt": "2026-06-25T04:56:29.241Z"
+  },
+  {
+    "name": "Sadhik Shaik",
+    "email": "sadhikshaik051224@gmail.com",
+    "password": "$2b$10$zIPHLldErQ.woXimRVV5auQ1KCcWb2LHmfWJZWPUszt6asnT8Acuq",
+    "_id": "7f469783354618a4e0f9cb42",
+    "createdAt": "2026-06-25T05:01:59.630Z"
+  },
+  {
+    "name": "Sadhik Shaik",
+    "email": "sadhikshaik0524@gmail.com",
+    "password": "$2b$10$gY3CPmFJdNNNcgwfnEEG6eM2UCn9QVU2u3fwqcqrUo2glVv0jbRni",
+    "_id": "cb3d2a09514f94d44701b55d",
+    "createdAt": "2026-06-25T05:02:21.745Z"
+  },
+  {
+    "name": "midhun",
+    "email": "midhun@gmail.com",
+    "password": "$2b$10$PvDIvft28hsOleuEKxDEc.CfFP.jEx0wQZr3.qOwUvvAmphh7kR.e",
+    "_id": "4528a4439a483d9fb8639300",
+    "createdAt": "2026-06-25T05:02:57.548Z"
+  },
+  {
+    "name": "Coach User",
+    "email": "coach@example.com",
+    "password": "$2b$10$OjT.9A0LECZ2lqPLhVezwee6p09Q02Em09zPBxAFIPOM6l0kBrO86",
+    "_id": "ad46b6e332f4b9f0ef9a5137",
+    "createdAt": "2026-06-25T10:41:43.120Z"
+  },
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "$2b$10$J/RxfgHMKFgrzYxC0ty3menQJd9tmX0gd2L2oW6fHTf8b7dhmUDpO",
+    "_id": "1845f681561ce0ecf1d7878e",
+    "createdAt": "2026-06-28T10:54:47.307Z"
+  }
+]

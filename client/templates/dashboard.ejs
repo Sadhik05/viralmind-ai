@@ -1,0 +1,219 @@
+<style>
+    .hover-zoom {
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        cursor: pointer;
+    }
+    .hover-zoom:hover {
+        transform: scale(1.04);
+        border-color: rgba(99, 102, 241, 0.4) !important;
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+    }
+</style>
+
+<div class="row mb-5">
+    <div class="col-12 text-center py-4">
+        <div class="bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center p-3 rounded-circle mb-3 border border-primary border-opacity-25" style="width: 80px; height: 80px;">
+            <i class="fa-solid fa-face-smile-beam fs-1 text-primary"></i>
+        </div>
+        <h1 class="display-4 fw-bold text-white mb-2" style="font-family: 'Outfit', sans-serif;">
+            Welcome to <span class="text-gradient">ViralMind AI</span>, <%= user.name %>!
+        </h1>
+        <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+            Your next-generation social media growth copilot. Craft, optimize, predict, and schedule your content all in one unified workspace.
+        </p>
+    </div>
+</div>
+
+<!-- Interactive Analytics -->
+<div class="row g-4 mb-5">
+    <!-- Analytics Column -->
+    <div class="col-lg-12">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-chart-line text-primary me-2"></i>Reach Growth & Performance</h5>
+            <div class="chart-container" style="position: relative; height:280px; width:100%;">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Section -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-12">
+        <div class="glass-card p-5">
+            <h3 class="fw-bold text-white mb-3" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-circle-info text-info me-2"></i>About the Application</h3>
+            <p class="text-muted lh-lg fs-5 mb-4">
+                ViralMind AI is designed to help creators, marketers, and brands optimize their content before publishing it. Leveraging advanced **Hugging Face pre-trained AI models**, the application helps you write highly engaging copies and find trending platform-specific hashtags.
+            </p>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="bg-dark bg-opacity-50 p-4 rounded-4 border border-secondary border-opacity-25 h-100">
+                        <h5 class="text-white fw-bold mb-2"><i class="fa-solid fa-microchip text-primary me-2"></i>Hugging Face AI</h5>
+                        <p class="text-muted small mb-0">Powered by Meta-Llama-3.1-8B-Instruct for high-quality text composition and hashtag search optimizations.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bg-dark bg-opacity-50 p-4 rounded-4 border border-secondary border-opacity-25 h-100">
+                        <h5 class="text-white fw-bold mb-2"><i class="fa-solid fa-chart-pie text-secondary me-2"></i>Virality Prediction</h5>
+                        <p class="text-muted small mb-0">Analyzes post composition length, emoji density, and hashtag weight to score the reach probability.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bg-dark bg-opacity-50 p-4 rounded-4 border border-secondary border-opacity-25 h-100">
+                        <h5 class="text-white fw-bold mb-2"><i class="fa-solid fa-arrow-trend-up text-accent me-2"></i>Real-Time Trends</h5>
+                        <p class="text-muted small mb-0">Monitor viral hashtags and trending keywords in real-time to align your marketing content with what's popular.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Workflow Steps -->
+<h4 class="fw-bold text-white mb-4 text-center" style="font-family: 'Outfit', sans-serif;">Your Dynamic Creative Workflow</h4>
+<div class="row g-4 mb-4">
+    <!-- Step 1 -->
+    <div class="col-md-4 col-sm-6">
+        <a href="/caption" class="text-decoration-none">
+            <div class="glass-card p-4 h-100 text-center cursor-pointer hover-up">
+                <div class="bg-primary bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="fa-solid fa-pen-nib text-primary fs-4"></i>
+                </div>
+                <h5 class="text-white fw-bold mb-2">1. Caption Generator</h5>
+                <p class="text-muted small mb-0">Create highly engaging copies styled in viral, funny, or educational tones.</p>
+            </div>
+        </a>
+    </div>
+    <!-- Step 2 -->
+    <div class="col-md-4 col-sm-6">
+        <a href="/hashtag" class="text-decoration-none">
+            <div class="glass-card p-4 h-100 text-center cursor-pointer hover-up">
+                <div class="bg-secondary bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="fa-solid fa-hashtag text-secondary fs-4"></i>
+                </div>
+                <h5 class="text-white fw-bold mb-2">2. Hashtag Finder</h5>
+                <p class="text-muted small mb-0">Discover high-reach hashtag list metrics optimized for your targeted niche.</p>
+            </div>
+        </a>
+    </div>
+    <!-- Step 3 -->
+    <div class="col-md-4 col-sm-6">
+        <a href="/image" class="text-decoration-none">
+            <div class="glass-card p-4 h-100 text-center cursor-pointer hover-up">
+                <div class="bg-info bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="fa-solid fa-image text-info fs-4"></i>
+                </div>
+                <h5 class="text-white fw-bold mb-2">3. Visual Content Gen</h5>
+                <p class="text-muted small mb-0">Generate Stable Diffusion XL images based on topic prompts.</p>
+            </div>
+        </a>
+    </div>
+    <!-- Step 4 -->
+    <div class="col-md-4 col-sm-6">
+        <a href="/predict" class="text-decoration-none">
+            <div class="glass-card p-4 h-100 text-center cursor-pointer hover-up">
+                <div class="bg-warning bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="fa-solid fa-bolt text-warning fs-4"></i>
+                </div>
+                <h5 class="text-white fw-bold mb-2">4. Virality Predictor</h5>
+                <p class="text-muted small mb-0">Estimate reach and forecast the potential of your combined assets.</p>
+            </div>
+        </a>
+    </div>
+    <!-- Step 5 -->
+    <div class="col-md-4 col-sm-6">
+        <a href="/chatbot" class="text-decoration-none">
+            <div class="glass-card p-4 h-100 text-center cursor-pointer hover-up">
+                <div class="bg-success bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="fa-solid fa-robot text-success fs-4"></i>
+                </div>
+                <h5 class="text-white fw-bold mb-2">5. Marketing Coach</h5>
+                <p class="text-muted small mb-0">Chat with our interactive AI marketing advisor for strategy tips.</p>
+            </div>
+        </a>
+    </div>
+    <!-- Step 6 -->
+    <div class="col-md-4 col-sm-6">
+        <a href="/trends" class="text-decoration-none">
+            <div class="glass-card p-4 h-100 text-center cursor-pointer hover-up">
+                <div class="bg-danger bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="fa-solid fa-arrow-trend-up text-danger fs-4"></i>
+                </div>
+                <h5 class="text-white fw-bold mb-2">6. Real-Time Trends</h5>
+                <p class="text-muted small mb-0">Monitor trending topics and viral hashtags to boost campaign relevance.</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const predictions = <%- JSON.stringify(predictions || []) %>;
+        
+        let labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        let reachData = [1200, 2100, 1800, 3900, 3100, 5400, 7200];
+        let engData = [4.2, 5.8, 5.0, 7.2, 6.5, 8.4, 9.2];
+        
+        if (predictions.length > 0) {
+            labels = predictions.map((p, idx) => {
+                const d = new Date(p.createdAt);
+                return `${d.getMonth()+1}/${d.getDate()} (#${idx+1})`;
+            });
+            reachData = predictions.map(p => p.reach);
+            engData = predictions.map(p => p.engagement_rate);
+        }
+
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Expected Reach Growth',
+                    data: reachData,
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Engagement Rate (%)',
+                    data: engData,
+                    borderColor: '#ec4899',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    tension: 0.3,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#94a3b8',
+                            font: { family: 'Plus Jakarta Sans', size: 11 }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    });
+</script>

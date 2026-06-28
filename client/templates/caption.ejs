@@ -1,0 +1,78 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1"><span class="text-gradient">Caption</span> Generator</h2>
+        <p class="text-muted">Use Hugging Face AI to write engaging, viral captions for your posts.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="glass-card p-4">
+            <h5 class="mb-4"><i class="fa-solid fa-pen-nib text-primary me-2"></i>Content Details</h5>
+            <form action="/caption" method="POST" onsubmit="showLoader('Writing Caption...', 'Our AI is crafting the perfect copy.')">
+                <div class="mb-3">
+                    <label class="form-label text-muted">Topic / What is the post about?</label>
+                    <textarea class="form-control" name="topic" rows="3" required><%= typeof inputData !== 'undefined' ? inputData.topic : '' %></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Industry</label>
+                    <input type="text" class="form-control" name="industry" placeholder="e.g. Fitness, Technology, Fashion..." value="<%= typeof inputData !== 'undefined' ? inputData.industry : '' %>" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted">Tone</label>
+                    <select class="form-select" name="tone">
+                        <option value="Viral" <%= typeof inputData !== 'undefined' && inputData.tone === 'Viral' ? 'selected' : '' %>>🔥 Viral & Exciting</option>
+                        <option value="Professional" <%= typeof inputData !== 'undefined' && inputData.tone === 'Professional' ? 'selected' : '' %>>👔 Professional & Clean</option>
+                        <option value="Educational" <%= typeof inputData !== 'undefined' && inputData.tone === 'Educational' ? 'selected' : '' %>>📚 Educational & Informative</option>
+                        <option value="Funny" <%= typeof inputData !== 'undefined' && inputData.tone === 'Funny' ? 'selected' : '' %>>😂 Funny & Witty</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 py-3 rounded-pill">Generate AI Caption</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100 position-relative">
+            <h5 class="mb-4"><i class="fa-solid fa-wand-magic-sparkles text-secondary me-2"></i>Generated Caption</h5>
+            
+            <% if (typeof generatedCaption !== 'undefined' && generatedCaption) { %>
+                <div class="p-4 bg-dark bg-opacity-50 rounded-4 border border-secondary border-opacity-25" id="captionText" style="white-space: pre-wrap; font-size: 1.1rem; line-height: 1.6;"><%= generatedCaption %></div>
+                <div class="mt-4 d-flex justify-content-between">
+                    <button class="btn btn-gradient rounded-pill px-4" onclick="saveCaption()"><i class="fa-regular fa-bookmark me-2"></i>Save to Dashboard</button>
+                    <button class="btn btn-outline-light rounded-pill px-4" onclick="navigator.clipboard.writeText(document.getElementById('captionText').innerText); alert('Copied!')"><i class="fa-regular fa-copy me-2"></i>Copy to Clipboard</button>
+                </div>
+                
+                <script>
+                    const inputData = <%- JSON.stringify(inputData || {}) %>;
+                    async function saveCaption() {
+                        try {
+                            const response = await fetch('/caption/save', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    caption: document.getElementById('captionText').innerText,
+                                    topic: inputData.topic || 'Saved Caption',
+                                    industry: inputData.industry || ''
+                                })
+                            });
+                            const result = await response.json();
+                            if (result.success) {
+                                alert('Caption saved to Dashboard successfully!');
+                            } else {
+                                alert('Failed to save caption: ' + result.error);
+                            }
+                        } catch (e) {
+                            alert('Error: ' + e.message);
+                        }
+                    }
+                </script>
+            <% } else { %>
+                <div class="h-100 d-flex flex-column align-items-center justify-content-center text-muted" style="min-height: 300px;">
+                    <i class="fa-solid fa-robot fs-1 mb-3 opacity-50"></i>
+                    <p>Enter details on the left to generate an AI caption.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

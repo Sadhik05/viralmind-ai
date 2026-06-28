@@ -1,0 +1,101 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1"><span class="text-gradient">Trending Hashtag Finder</span></h2>
+        <p class="text-muted">Discover the most viral hashtags for your niche to maximize reach.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="glass-card p-4 h-100">
+            <h5 class="fw-bold mb-4"><i class="fa-solid fa-hashtag text-primary me-2"></i>Find Hashtags</h5>
+            <form action="/hashtag" method="POST" onsubmit="showLoader('Analyzing Trends...', 'Finding the most optimal hashtags for your content.')">
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Your Niche/Topic</label>
+                    <input type="text" class="form-control" name="topic" placeholder="e.g. Fitness, Tech, Fashion..." value="<%= typeof inputData !== 'undefined' ? inputData.topic : '' %>" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Target Industry</label>
+                    <input type="text" class="form-control" name="industry" placeholder="e.g. Fitness, Technology, Fashion..." value="<%= typeof inputData !== 'undefined' ? inputData.industry : '' %>" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted small">Hashtag Strategy</label>
+                    <select class="form-select" name="strategy">
+                        <option value="balanced" <%= typeof inputData !== 'undefined' && inputData.strategy === 'balanced' ? 'selected' : '' %>>Balanced (Mix of High/Low Volume)</option>
+                        <option value="niche" <%= typeof inputData !== 'undefined' && inputData.strategy === 'niche' ? 'selected' : '' %>>Hyper-Niche (Targeted)</option>
+                        <option value="viral" <%= typeof inputData !== 'undefined' && inputData.strategy === 'viral' ? 'selected' : '' %>>Viral (High Volume Only)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 py-2 rounded-3"><i class="fa-solid fa-magnifying-glass me-2"></i>Analyze & Generate</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="glass-card p-4 h-100 d-flex flex-column" id="results-container">
+            <% if (typeof generatedHashtags !== 'undefined' && generatedHashtags) { %>
+                <h5 class="fw-bold mb-4 text-white">Recommended Hashtags <span class="badge bg-success bg-opacity-25 text-success ms-2">Highly Optimized</span></h5>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-25">
+                            <h6 class="text-muted small mb-1">Total Reach Potential</h6>
+                            <h3 class="text-white mb-0">14.2M</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-25">
+                            <h6 class="text-muted small mb-1">Competition Level</h6>
+                            <h3 class="text-warning mb-0">Medium</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-25">
+                            <h6 class="text-muted small mb-1">Suggested Count</h6>
+                            <h3 class="text-primary mb-0">15</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark bg-opacity-25 p-4 rounded-4 border border-secondary border-opacity-10 position-relative mb-4">
+                    <p class="mb-0 fs-5 lh-lg text-primary" id="hashtagsText" style="word-spacing: 0.5rem;"><%= generatedHashtags %></p>
+                </div>
+                
+                <div class="mt-auto d-flex justify-content-between">
+                    <button class="btn btn-gradient rounded-pill px-4" onclick="saveHashtags()"><i class="fa-regular fa-bookmark me-2"></i>Save to Dashboard</button>
+                    <button class="btn btn-outline-light rounded-pill px-4" onclick="navigator.clipboard.writeText(document.getElementById('hashtagsText').innerText); alert('Copied!')"><i class="fa-regular fa-copy me-2"></i>Copy to Clipboard</button>
+                </div>
+
+                <script>
+                    const inputData = <%- JSON.stringify(inputData || {}) %>;
+                    async function saveHashtags() {
+                        try {
+                            const response = await fetch('/hashtag/save', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    hashtags: document.getElementById('hashtagsText').innerText,
+                                    topic: inputData.topic || 'Saved Hashtags',
+                                    industry: inputData.industry || ''
+                                })
+                            });
+                            const result = await response.json();
+                            if (result.success) {
+                                alert('Hashtags saved to Dashboard successfully!');
+                            } else {
+                                alert('Failed to save hashtags: ' + result.error);
+                            }
+                        } catch (e) {
+                            alert('Error: ' + e.message);
+                        }
+                    }
+                </script>
+            <% } else { %>
+                <div id="empty-state" class="text-center my-auto py-5 opacity-50">
+                    <i class="fa-solid fa-chart-bar fs-1 mb-3"></i>
+                    <h5>Waiting for input</h5>
+                    <p class="small">Enter a topic on the left to see trending hashtags</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

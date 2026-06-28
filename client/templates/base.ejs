@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViralMind AI - Social Media Growth Copilot</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js & Plotly -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #4f46e5;     /* Indigo 600 */
+            --primary-light: #6366f1;
+            --secondary: #db2777;   /* Pink 600 */
+            --accent: #0d9488;      /* Teal 600 */
+            --bg-dark: #f1f5f9;     /* Slate 100 */
+            --bg-sidebar: #ffffff;  /* White */
+            --bg-card: #ffffff;     /* White */
+            --text-main: #1e293b;   /* Slate 800 */
+            --text-muted: #64748b;  /* Slate 500 */
+            --glass-border: rgba(0, 0, 0, 0.12);
+            --sidebar-width: 280px;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand-text {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Animated Background Graphics */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 40%),
+                        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 40%);
+        }
+        
+        /* Glassmorphism utility */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.12);
+            border-color: rgba(0, 0, 0, 0.18);
+        }
+
+        /* Sidebar Styling */
+        #sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-text {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 1rem;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-link i {
+            width: 24px;
+            font-size: 1.1rem;
+            margin-right: 0.75rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Main Content */
+        #main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-navbar {
+            height: 80px;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .content-wrapper {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        /* Gradient Button */
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+            color: white;
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: var(--text-main) !important;
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background: #ffffff !important;
+            border-color: var(--primary-light) !important;
+            color: var(--text-main) !important;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+        }
+
+        ::placeholder { color: #94a3b8 !important; }
+        option { background-color: #ffffff !important; color: var(--text-main) !important; }
+
+        /* Global overrides for light theme compatibility */
+        .text-white {
+            color: var(--text-main) !important;
+        }
+        .text-white-50 {
+            color: var(--text-muted) !important;
+        }
+        .btn-outline-light {
+            color: var(--text-main) !important;
+            border-color: var(--glass-border) !important;
+            background: rgba(0, 0, 0, 0.02) !important;
+        }
+        .btn-outline-light:hover {
+            background: rgba(0, 0, 0, 0.08) !important;
+            color: var(--primary) !important;
+        }
+        .bg-dark {
+            background-color: rgba(0, 0, 0, 0.03) !important;
+        }
+        .border-secondary {
+            border-color: var(--glass-border) !important;
+        }
+
+        /* Loader */
+        #loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            z-index: 9999; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+        }
+        #loading-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .spinner-glow {
+            width: 80px; height: 80px; border-radius: 50%;
+            border: 4px solid rgba(99, 102, 241, 0.2);
+            border-top-color: var(--primary-light);
+            animation: spin 1s linear infinite; margin-bottom: 2rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Public Page Overrides */
+        body.public-page #sidebar {
+            display: none !important;
+        }
+        body.public-page #main-content {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+        body.public-page .top-navbar {
+            padding: 0 4rem;
+        }
+
+    </style>
+    <%- typeof extraCss !== 'undefined' ? extraCss : '' %>
+</head>
+<body class="<%= (typeof user !== 'undefined' && user) ? 'authenticated' : 'public-page' %>">
+
+    <div class="bg-shapes"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <a href="/" class="text-decoration-none d-flex align-items-center">
+                <i class="fa-solid fa-brain fs-3 me-2" style="color: var(--primary-light)"></i>
+                <span class="brand-text">ViralMind AI</span>
+            </a>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>" href="/dashboard">
+                    <i class="fa-solid fa-house"></i> Welcome Hub
+                </a>
+            </li>
+            <li class="nav-item mt-3 mb-2"><small class="text-muted text-uppercase fw-bold ms-3" style="font-size: 0.7rem; letter-spacing: 1px;">AI Tools</small></li>
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'caption' ? 'active' : '' %>" href="/caption">
+                    <i class="fa-solid fa-pen-nib"></i> Caption Generator
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'hashtag' ? 'active' : '' %>" href="/hashtag">
+                    <i class="fa-solid fa-hashtag"></i> Hashtag Finder
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'image' ? 'active' : '' %>" href="/image">
+                    <i class="fa-solid fa-image"></i> Visual Content Gen
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'predict' ? 'active' : '' %>" href="/predict">
+                    <i class="fa-solid fa-bolt"></i> Virality Predictor
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'chatbot' ? 'active' : '' %>" href="/chatbot">
+                    <i class="fa-solid fa-robot"></i> Marketing Coach
+                </a>
+            </li>
+
+            <li class="nav-item mt-3 mb-2"><small class="text-muted text-uppercase fw-bold ms-3" style="font-size: 0.7rem; letter-spacing: 1px;">Analytics</small></li>
+            <li class="nav-item">
+                <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'trends' ? 'active' : '' %>" href="/trends">
+                    <i class="fa-solid fa-arrow-trend-up"></i> Real-Time Trends
+                </a>
+            </li>
+        </ul>
+        <div class="mt-auto p-3 border-top border-secondary border-opacity-25">
+            <% if (typeof user !== 'undefined' && user) { %>
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white me-2" style="width: 32px; height: 32px; font-weight: bold;">
+                        <%= user.name[0].toUpperCase() %>
+                    </div>
+                    <div>
+                        <div class="fw-bold fs-6"><%= user.name %></div>
+                        <a href="/auth/logout" class="text-danger small text-decoration-none">Logout</a>
+                    </div>
+                </div>
+            <% } else { %>
+                <a href="/auth/login" class="btn btn-outline-light w-100">Log In</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <div class="top-navbar">
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a href="/predict" class="btn btn-gradient btn-sm"><i class="fa-solid fa-plus me-1"></i> New Forecast</a>
+            <% } else { %>
+                <a href="/auth/register" class="btn btn-gradient btn-sm">Get Started</a>
+            <% } %>
+        </div>
+
+        <div class="content-wrapper">
+            <%- body %>
+        </div>
+    </main>
+
+    <!-- Global Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner-glow"></div>
+        <h3 class="fw-bold text-white mb-2" id="loading-title">Generating Magic...</h3>
+        <p class="text-muted text-center" id="loading-subtitle" style="max-width: 400px;">Please wait while our AI models process your request.</p>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showLoader(title = 'Generating Magic...', subtitle = 'Please wait while our AI models process your request.') {
+            document.getElementById('loading-title').innerText = title;
+            document.getElementById('loading-subtitle').innerText = subtitle;
+            document.getElementById('loading-overlay').classList.add('active');
+        }
+        function hideLoader() {
+            document.getElementById('loading-overlay').classList.remove('active');
+        }
+    </script>
+    <%- typeof extraJs !== 'undefined' ? extraJs : '' %>
+</body>
+</html>

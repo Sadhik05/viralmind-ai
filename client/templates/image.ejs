@@ -1,0 +1,90 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1"><span class="text-gradient">Visual Asset</span> Generator</h2>
+        <p class="text-muted">Generate high-quality AI images optimized for your marketing campaigns and social media posts.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-4 text-white"><i class="fa-solid fa-wand-magic-sparkles text-primary me-2"></i>Image Details</h5>
+            <form action="/image" method="POST" onsubmit="showLoader('Generating AI Image...', 'Our model is painting your prompt. This may take up to 20 seconds.')">
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Niche / Topic Prompt</label>
+                    <textarea class="form-control" name="topic" rows="3" placeholder="e.g. A futuristic robot explaining digital analytics on a screen..." required><%= typeof inputData !== 'undefined' ? inputData.topic : '' %></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Target Industry</label>
+                    <input type="text" class="form-control" name="industry" placeholder="e.g. Fitness, Technology, Fashion..." value="<%= typeof inputData !== 'undefined' ? inputData.industry : '' %>" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted small">Design Style</label>
+                    <select class="form-select" name="style" id="imageStyle">
+                        <option value="Photorealistic 3d render" <%= typeof inputData !== 'undefined' && inputData.style === 'Photorealistic 3d render' ? 'selected' : '' %>>📸 Photorealistic 3D Render</option>
+                        <option value="Cyberpunk" <%= typeof inputData !== 'undefined' && inputData.style === 'Cyberpunk' ? 'selected' : '' %>>⚡ Cyberpunk Neon</option>
+                        <option value="Minimalist Illustration" <%= typeof inputData !== 'undefined' && inputData.style === 'Minimalist Illustration' ? 'selected' : '' %>>🎨 Minimalist Illustration</option>
+                        <option value="3D Isometric" <%= typeof inputData !== 'undefined' && inputData.style === '3D Isometric' ? 'selected' : '' %>>📦 3D Isometric Cube</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 py-3 rounded-pill fw-bold">Generate AI Image</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100 d-flex flex-column align-items-center justify-content-center" id="results-container" style="min-height: 400px;">
+            <% if (typeof generatedImage !== 'undefined' && generatedImage) { %>
+                <h5 class="fw-bold mb-4 text-white text-start w-100"><i class="fa-solid fa-image text-secondary me-2"></i>Generated Visual Asset</h5>
+                
+                <div class="w-100 text-center mb-4 rounded-4 overflow-hidden border border-secondary border-opacity-25" style="max-height: 380px; background-color: rgba(0,0,0,0.2);">
+                    <img src="<%= generatedImage %>" id="outputImage" class="img-fluid" style="object-fit: contain; max-height: 380px; width: 100%;" alt="AI Generated Image">
+                </div>
+                
+                <div class="w-100 mt-auto d-flex justify-content-between">
+                    <button class="btn btn-gradient rounded-pill px-4 fw-bold" onclick="saveImage()"><i class="fa-regular fa-bookmark me-2"></i>Save to Dashboard</button>
+                    <a href="<%= generatedImage %>" download="ai-generated-image.jpg" class="btn btn-outline-light rounded-pill px-4 fw-bold"><i class="fa-solid fa-download me-2"></i>Download JPG</a>
+                </div>
+                
+                <script>
+                    const inputData = <%- JSON.stringify(inputData || {}) %>;
+                    async function saveImage() {
+                        const styleSelect = document.getElementById('imageStyle');
+                        const selectedStyle = styleSelect ? styleSelect.value : (inputData.style || 'Photorealistic 3d render');
+                        
+                        showLoader('Saving Asset...', 'Storing generated visual record.');
+                        
+                        try {
+                            const response = await fetch('/image/save', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    image: document.getElementById('outputImage').src,
+                                    topic: inputData.topic || 'AI Generated Image',
+                                    style: selectedStyle,
+                                    industry: inputData.industry || 'General'
+                                })
+                            });
+                            const result = await response.json();
+                            hideLoader();
+                            if (result.success) {
+                                alert('Image saved to Dashboard successfully!');
+                            } else {
+                                alert('Failed to save image: ' + result.error);
+                            }
+                        } catch (e) {
+                            hideLoader();
+                            alert('Error: ' + e.message);
+                        }
+                    }
+                </script>
+            <% } else { %>
+                <div class="text-center opacity-50 py-5">
+                    <i class="fa-solid fa-wand-magic-sparkles fs-1 mb-3 text-secondary"></i>
+                    <h5 class="text-white">Waiting for Input</h5>
+                    <p class="small text-muted">Fill out the prompt details on the left to see the AI visual output.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

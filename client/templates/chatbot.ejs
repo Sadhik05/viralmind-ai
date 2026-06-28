@@ -1,0 +1,175 @@
+<style>
+    .chat-bubble-user {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.2);
+        border-radius: 1.25rem 1.25rem 0 1.25rem !important;
+        transform-origin: bottom right;
+        animation: bubble-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        color: #ffffff !important;
+    }
+    .chat-bubble-user p {
+        color: #ffffff !important;
+    }
+    .chat-bubble-ai {
+        background: rgba(0, 0, 0, 0.03);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        border-radius: 1.25rem 1.25rem 1.25rem 0 !important;
+        transform-origin: bottom left;
+        animation: bubble-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        color: var(--text-main) !important;
+    }
+    @keyframes bubble-in {
+        from {
+            opacity: 0;
+            transform: scale(0.9) translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+    .chat-history-container::-webkit-scrollbar {
+        width: 6px;
+    }
+    .chat-history-container::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+    }
+    .chat-history-container::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+    }
+    .chat-history-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+</style>
+
+<div class="row mb-3">
+    <div class="col-12 d-flex align-items-center">
+        <div class="bg-primary bg-opacity-25 p-3 rounded-circle me-3">
+            <i class="fa-solid fa-robot fs-3 text-primary"></i>
+        </div>
+        <div>
+            <h2 class="fw-bold mb-0"><span class="text-gradient">Marketing Coach</span></h2>
+            <p class="text-muted mb-0">Your personal AI advisor for social media strategy.</p>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card d-flex flex-column" style="height: calc(100vh - 200px);">
+    <!-- Chat History -->
+    <div class="flex-grow-1 p-4 overflow-auto chat-history-container" id="chat-history" style="scroll-behavior: smooth;">
+        <!-- AI Message -->
+        <div class="d-flex mb-4">
+            <div class="bg-primary bg-opacity-25 p-2 rounded-circle me-3 flex-shrink-0" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-robot text-primary"></i>
+            </div>
+            <div class="chat-bubble-ai p-3 border border-secondary border-opacity-25" style="max-width: 80%;">
+                <p class="mb-0 text-main">Hello! I'm your ViralMind AI Marketing Coach. What strategy would you like to work on today? I can help you with content ideas, audience engagement, or ad copy.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="p-3 border-top border-secondary border-opacity-25 bg-white" style="border-radius: 0 0 1.25rem 1.25rem;">
+        <form id="chatForm" class="d-flex align-items-center" onsubmit="handleChatSubmit(event)">
+            <button type="button" class="btn btn-link text-muted"><i class="fa-solid fa-paperclip fs-5"></i></button>
+            <input type="text" id="chatInput" class="form-control border-0 bg-transparent text-dark mx-2 focus-ring-0 shadow-none" placeholder="Ask your marketing coach anything..." style="box-shadow: none;" required>
+            <button type="submit" class="btn btn-gradient rounded-circle d-flex align-items-center justify-content-center p-0" style="width: 45px; height: 45px; flex-shrink: 0;"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const chatHistory = document.getElementById('chat-history');
+
+    function scrollToBottom() {
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    async function handleChatSubmit(e) {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+
+        // Clear input
+        input.value = '';
+
+        // Add user message to history
+        appendUserMessage(message);
+        scrollToBottom();
+
+        // Add typing indicator
+        const typingId = appendTypingIndicator();
+        scrollToBottom();
+
+        try {
+            const response = await fetch('/chatbot/message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            });
+            const data = await response.json();
+            
+            // Remove typing indicator & show AI reply
+            document.getElementById(typingId).remove();
+            appendAIMessage(data.reply);
+        } catch (error) {
+            document.getElementById(typingId).remove();
+            appendAIMessage("Sorry, I'm experiencing connection issues. Please try again!");
+        }
+        scrollToBottom();
+    }
+
+    function appendUserMessage(text) {
+        const div = document.createElement('div');
+        div.className = 'd-flex mb-4 flex-row-reverse';
+        div.innerHTML = `
+            <div class="bg-secondary bg-opacity-25 p-2 rounded-circle ms-3 flex-shrink-0" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-user text-secondary"></i>
+            </div>
+            <div class="chat-bubble-user p-3 text-white" style="max-width: 80%;">
+                <p class="mb-0">${text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+            </div>
+        `;
+        chatHistory.appendChild(div);
+    }
+
+    function appendAIMessage(text) {
+        const div = document.createElement('div');
+        div.className = 'd-flex mb-4';
+        div.innerHTML = `
+            <div class="bg-primary bg-opacity-25 p-2 rounded-circle me-3 flex-shrink-0" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-robot text-primary"></i>
+            </div>
+            <div class="chat-bubble-ai p-3 border border-secondary border-opacity-25" style="max-width: 80%;">
+                <p class="mb-0 text-main">${text.replace(/\n/g, '<br>')}</p>
+            </div>
+        `;
+        chatHistory.appendChild(div);
+    }
+
+    function appendTypingIndicator() {
+        const id = 'typing-' + Date.now();
+        const div = document.createElement('div');
+        div.className = 'd-flex mb-4';
+        div.id = id;
+        div.innerHTML = `
+            <div class="bg-primary bg-opacity-25 p-2 rounded-circle me-3 flex-shrink-0" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-robot text-primary"></i>
+            </div>
+            <div class="bg-dark bg-opacity-50 p-3 rounded-4 rounded-top-0 border border-secondary border-opacity-25 d-flex align-items-center" style="max-width: 80%;">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <span class="text-muted ms-2 small">Thinking...</span>
+            </div>
+        `;
+        chatHistory.appendChild(div);
+        return id;
+    }
+
+    // Initial scroll
+    document.addEventListener('DOMContentLoaded', scrollToBottom);
+</script>
